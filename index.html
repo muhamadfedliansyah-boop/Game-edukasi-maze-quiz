@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Pixel Maze Quest</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="pixel-panel main-panel">
+                <h1 class="bounce-text text-green">GRAND PIXEL MAZE</h1>
+                <p>Selamat Datang di Labirin Raksasa!</p>
+                <div class="rules text-sm">
+                    <ul>
+                        <li><span class="text-yellow">PETI:</span> Selesaikan 5 Peti Soal tersebar di labirin.</li>
+                        <li><span class="text-red">RANJAU:</span> Hati-hati jebakan merah! +20 Detik hukuman.</li>
+                        <li><span class="text-yellow">KUNCI:</span> Muncul secara acak jauh setelah semua soal dijawab.
+                        </li>
+                        <li><span class="text-green">PINTU:</span> Temukan pintu hijau keluar setelah memegang kunci.
+                        </li>
+                    </ul>
+                </div>
+                <button id="btn-start" class="btn-pixel mt-4">MULAI PETUALANGAN</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div id="hud">
+                <div class="hud-item">
+                    <span>WAKTU: <span id="hud-timer" class="text-yellow">00:00</span></span>
+                </div>
+                <div class="hud-item" style="color: #f87171;">
+                    <span id="hud-lives">❤️❤️❤️</span>
+                </div>
+                <div class="hud-item hud-msg" id="hud-message">
+                    CARI PETI SOAL!
+                </div>
+                <div class="hud-item">
+                    <span id="hud-quests">0/5 SOAL</span>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="gameCanvas"></canvas>
+            </div>
+
+            <div id="dpad" class="mobile-only">
+                <button id="btn-up" data-dir="up">W</button>
+                <button id="btn-left" data-dir="left">A</button>
+                <button id="btn-down" data-dir="down">S</button>
+                <button id="btn-right" data-dir="right">D</button>
+            </div>
+        </div>
+
+        <!-- Question Modal -->
+        <div id="question-modal" class="modal">
+            <div class="pixel-panel question-box">
+                <div id="q-counter" class="text-yellow mb-2">JAWAB PERTANYAAN</div>
+                <h2 id="q-text" class="mb-4 text-sm">Pertanyaan ada di sini?</h2>
+                <div id="q-options" class="options-grid">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Trap Modal -->
+        <div id="trap-modal" class="modal">
+            <div class="pixel-panel">
+                <h2 class="text-red mb-2">KENA RANJAU!</h2>
+                <p>Kamu dikembalikan dan waktu ditambah +20 Detik!</p>
+            </div>
+        </div>
+
+        <!-- Result Modal -->
+        <div id="result-modal" class="modal">
+            <div class="pixel-panel">
+                <h2 id="res-title" class="text-green mb-2">BERHASIL LOLOS!</h2>
+                <p id="res-text" class="mb-4">Waktu Penyelesaian: 01:23</p>
+                <button id="btn-res-action" class="btn-pixel">MAIN LAGI</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
