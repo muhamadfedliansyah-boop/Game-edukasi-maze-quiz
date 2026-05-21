@@ -62,27 +62,49 @@ function playSound(type) {
 
 // --- LOGIKA & SOAL ---
 const bankSoal = [
-    { q: "Apa ibukota Indonesia?", opts: ["Jakarta", "Bandung", "Surabaya"], a: 0 },
-    { q: "10 + 15 = ?", opts: ["20", "25", "30"], a: 1 },
-    { q: "Hewan yg berkokok?", opts: ["Kucing", "Ayam", "Burung"], a: 1 },
-    { q: "Warna daun sehat adalah?", opts: ["Merah", "Hijau", "Kuning"], a: 1 },
-    { q: "Satu minggu berapa hari?", opts: ["5 hari", "6 hari", "7 hari"], a: 2 },
-    { q: "Berapa Roda mobil normal?", opts: ["2", "3", "4"], a: 2 },
-    { q: "Lawan kata 'Gelap'?", opts: ["Suram", "Terang", "Malam"], a: 1 },
-    { q: "Bunga nasional Jepang?", opts: ["Melati", "Tulip", "Sakura"], a: 2 },
-    { q: "Planet terdekat Matahari?", opts: ["Bumi", "Mars", "Merkurius"], a: 2 },
-    { q: "Pusat tata surya kita?", opts: ["Bulan", "Bumi", "Matahari"], a: 2 },
-    { q: "Huruf pertama abjad?", opts: ["Z", "M", "A"], a: 2 },
-    { q: "Es itu sifatnya?", opts: ["Panas", "Dingin", "Hangat"], a: 1 },
-    { q: "Warna bendera kita?", opts: ["Merah Putih", "Putih Merah", "Hijau"], a: 0 }
+   [
+    { q: "Apa istilah ilmiah untuk kenakalan remaja?", opts: ["Juvenile delinquency", "Social deviation", "Peer pressure"], a: 0 },
+    { q: "Penyimpangan yang bersifat sementara dan tidak berulang disebut?", opts: ["Penyimpangan primer", "Penyimpangan sekunder", "Penyimpangan kelompok"], a: 0 },
+    { q: "Penyimpangan yang dilakukan secara berulang dan menjadi gaya hidup disebut?", opts: ["Penyimpangan individu", "Penyimpangan primer", "Penyimpangan sekunder"], a: 2 },
+    { q: "Mana yang termasuk contoh penyimpangan sekunder pada remaja?", opts: ["Terlambat masuk sekolah sekali", "Kecanduan narkoba dan mencuri", "Membantah perintah orang tua"], a: 1 },
+    { q: "Faktor internal pemicu kenakalan remaja adalah?", opts: ["Lingkungan rumah yang tidak harmonis", "Krisis identitas dan kontrol diri lemah", "Pengaruh tayangan media sosial"], a: 1 },
+    { q: "Penyebab kenakalan remaja dari faktor keluarga biasanya karena?", opts: ["Keluarga yang terlalu protektif", "Kondisi keluarga yang broken home", "Uang saku yang terlalu banyak"], a: 1 },
+    { q: "Teori yang menyatakan penyimpangan terjadi karena pemberian julukan negatif adalah?", opts: ["Teori Labelling", "Teori Konflik", "Teori Anomi"], a: 0 },
+    { q: "Zat adiktif dalam rokok yang menyebabkan kecanduan adalah?", opts: ["Tar", "Nikotin", "Karbon monoksida"], a: 1 },
+    { q: "Dampak fisik yang paling terlihat dari penyalahgunaan narkoba adalah?", opts: ["Pikiran menjadi lebih fokus", "Penurunan berat badan drastis dan lemas", "Nafsu makan meningkat tajam"], a: 1 },
+    { q: "Tindakan merundung teman di sekolah (bullying) termasuk jenis penyimpangan?", opts: ["Penyimpangan kelompok", "Penyimpangan individu/sosial", "Penyimpangan situasional"], a: 1 },
+    { q: "Apa dampak psikologis utama pada korban bullying?", opts: ["Menjadi lebih berani", "Trauma, cemas, dan depresi", "Prestasi belajar meningkat"], a: 1 },
+    { q: "Perilaku seks bebas pada remaja melanggar norma apa saja?", opts: ["Hukum dan ekonomi", "Agama, kesusilaan, dan kesopanan", "Hukum adat saja"], a: 1 },
+    { q: "Mengonsumsi minuman keras melanggar hukum karena dapat memicu?", opts: ["Kreativitas berpikir", "Tindakan kriminal dan kecelakaan", "Kesehatan jantung"], a: 1 },
+    { q: "Aksi corat-coret fasilitas umum tanpa izin disebut?", opts: ["Vandalisme", "Seni jalanan", "Kriminalitas"], a: 0 },
+    { q: "Balap liar di kalangan remaja dikategorikan penyimpangan karena?", opts: ["Menggunakan motor murah", "Membahayakan diri sendiri dan pengguna jalan", "Dilakukan di malam hari"], a: 1 },
+    { q: "Menonton konten pornografi bagi remaja dapat merusak fungsi otak bagian?", opts: ["Prefrontal Cortex (PFC)", "Otak kecil", "Batang otak"], a: 0 },
+    { q: "Penyimpangan yang dilakukan bersama-sama oleh suatu geng remaja disebut?", opts: ["Penyimpangan individu", "Penyimpangan kelompok", "Penyimpangan campuran"], a: 1 },
+    { q: "Cabut sekolah pada jam pelajaran tanpa izin disebut tindakan?", opts: ["Bolos", "Dispensasi", "Skorsing"], a: 0 },
+    { q: "Salah satu upaya preventif (pencegahan) kenakalan remaja adalah?", opts: ["Menangkap remaja yang balap liar", "Memberikan penyuluhan bahaya narkoba", "Memasukkan remaja nakal ke penjara"], a: 1 },
+    { q: "Upaya represif untuk mengatasi kenakalan remaja contohnya adalah?", opts: ["Memberikan sanksi hukum sesuai aturan", "Mengajak remaja berdialog", "Membuat poster antinarkoba"], a: 0 },
+    { q: "Apa peran utama sekolah dalam mencegah penyimpangan remaja?", opts: ["Menghukum siswa seberat-beratnya", "Memberikan pendidikan karakter dan BK", "Melarang siswa membawa uang"], a: 1 },
+    { q: "Pengaruh negatif teman sebaya yang memaksa untuk ikut menyimpang disebut?", opts: ["Peer pressure (tekanan teman)", "Peer support", "Social bonding"], a: 0 },
+    { q: "Penyimpangan berupa judi online di kalangan remaja dipicu oleh?", opts: ["Keinginan cepat kaya secara instan", "Kurangnya fasilitas olahraga", "Tugas sekolah yang menumpuk"], a: 0 },
+    { q: "Tawuran antar pelajar biasanya dipicu oleh masalah sepele, yang menunjukkan?", opts: ["Remaja sangat solider", "Remaja kekurangan tempat bermain", "Emosi remaja yang labil dan mudah terprovokasi"], a: 2 },
+    { q: "Tindakan menyebarkan berita bohong (hoax) di medsos oleh remaja melanggar UU?", opts: ["UU ITE", "UU Pornografi", "UU Narkotika"], a: 0 },
+    { q: "Penyimpangan remaja yang berupa pencurian umumnya berawal dari?", opts: ["Gaya hidup mewah yang tidak modal", "Kebutuhan pokok yang kurang", "Perintah dari orang tua"], a: 0 },
+    { q: "Norma utama yang menjadi benteng pertama remaja dari penyimpangan adalah?", opts: ["Norma hukum", "Norma agama", "Norma kesopanan"], a: 1 },
+    { q: "Sikap menutup diri, murung, dan sering mengurung diri di kamar bisa jadi gejala?", opts: ["Remaja yang mandiri", "Depresi atau kecanduan gadget/narkoba", "Remaja yang rajin belajar"], a: 1 },
+    { q: "Apa dampak masa depan bagi remaja yang terlibat kriminalitas berat?", opts: ["Mudah mendapatkan pekerjaan", "Masa depan suram dan rekam jejak kriminal", "Mendapat penghargaan masyarakat"], a: 1 },
+    { q: "Mengapa pemanfaatan waktu luang dengan hobi positif itu penting?", opts: ["Agar tidak punya waktu untuk belajar", "Untuk meminimalkan peluang berbuat menyimpang", "Agar dipuji oleh guru sekolah"], a: 1 }
+]
 ];
+
+// Flatten bankSoal to a simple questions array
+const allQuestions = [].concat(...bankSoal);
 
 let gameState = 'MENU';
 let timeElapsed = 0;
 let timerInterval = null;
 
 let correctAnswersCount = 0;
-let keysNeeded = 5;
+let keysNeeded = 10;
 let hasDoorKey = false;
 let keySpawned = false;
 let activeChest = null;
@@ -98,7 +120,7 @@ let player = {
     x: 1.5, y: 1.5,
     vx: 0, vy: 0,
     speed: 0.05,      // Akselerasi player
-    maxSpeed: 0.08,   // Kecepatan maksimum player
+    maxSpeed: 0.1,   // Kecepatan maksimum player
     friction: 0.8,
     radius: 0.35,
     animTime: 0
@@ -276,7 +298,8 @@ function placeEntities() {
     spots.sort(() => Math.random() - 0.5);
 
     chests = [];
-    for (let i = 0; i < 5; i++) {
+    // spawn lebih banyak peti awal agar pemain punya kesempatan menjawab sampai 10 soal
+    for (let i = 0; i < 12; i++) {
         if (spots.length > 0) {
             let sp = spots.pop();
             chests.push({ r: sp.r, c: sp.c, active: true });
@@ -285,7 +308,7 @@ function placeEntities() {
 
     // Spawn 3 Hantu lambat yang bisa menembus dinding
     ghosts = [];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
         if (spots.length > 0) {
             let sp = spots.pop();
             ghosts.push({ 
@@ -322,6 +345,29 @@ function spawnKeyRemote() {
     } else {
         keyEntity = { r: door.r, c: door.c, active: true };
     }
+    updateHUD();
+}
+
+function spawnRandomChest() {
+    let pR = Math.floor(player.y);
+    let pC = Math.floor(player.x);
+    let candidates = [];
+    for (let r = 1; r < gridSize - 1; r++) {
+        for (let c = 1; c < gridSize - 1; c++) {
+            if (mazeGrid[r][c] === 0) {
+                let occupied = false;
+                for (let ch of chests) if (ch.active && ch.r === r && ch.c === c) { occupied = true; break; }
+                if (occupied) continue;
+                let dist = Math.abs(r - pR) + Math.abs(c - pC);
+                if (dist > 3) candidates.push({ r, c, dist });
+            }
+        }
+    }
+    if (candidates.length === 0) return;
+    candidates.sort((a, b) => b.dist - a.dist);
+    let maxChecks = Math.min(8, candidates.length);
+    let chosen = candidates[Math.floor(Math.random() * maxChecks)];
+    chests.push({ r: chosen.r, c: chosen.c, active: true });
     updateHUD();
 }
 
@@ -529,7 +575,7 @@ function triggerQuestion(chestObj) {
     keys.w = keys.a = keys.s = keys.d = false;
     player.vx = player.vy = 0;
 
-    let qObj = bankSoal[Math.floor(Math.random() * bankSoal.length)];
+    let qObj = allQuestions[Math.floor(Math.random() * allQuestions.length)];
 
     let qc = document.getElementById('q-counter');
     qc.innerText = `JAWAB SOAL UNTUK BUKA PETI!`;
@@ -583,6 +629,8 @@ function handleAnswer(selIdx, curIdx, btn) {
             player.x = 1.5;
             player.y = 1.5;
             updateHUD();
+            // Saat salah, beri kemungkinan peti lain muncul secara acak
+            if (Math.random() < 0.6) spawnRandomChest();
             modalQuestion.classList.remove('active');
             gameState = 'PLAYING';
         }, 2000);
